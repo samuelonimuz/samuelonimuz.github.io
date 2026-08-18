@@ -2,6 +2,17 @@ import { useEffect, useState } from 'react'
 
 type Op = '+' | '-' | '×' | '÷'
 
+// Declared outside the parent so React keeps one stable component identity.
+function Btn({
+  label, onClick, kind,
+}: { label: string; onClick: () => void; kind?: 'op' | 'eq' | 'clr' }) {
+  return (
+    <button className="calc-btn" data-kind={kind ?? 'num'} onClick={onClick}>
+      {label}
+    </button>
+  )
+}
+
 export default function CalculatorWindow() {
   const [display, setDisplay] = useState('0')
   const [acc, setAcc] = useState<number | null>(null)
@@ -87,18 +98,6 @@ export default function CalculatorWindow() {
     return () => window.removeEventListener('keydown', onKey)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [acc, pending, display, overwrite])
-
-  const Btn = ({
-    label, onClick, kind,
-  }: { label: string; onClick: () => void; kind?: 'op' | 'eq' | 'clr' }) => (
-    <button
-      className="calc-btn"
-      data-kind={kind ?? 'num'}
-      onClick={onClick}
-    >
-      {label}
-    </button>
-  )
 
   return (
     <div className="calc">

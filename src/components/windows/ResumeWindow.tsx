@@ -1,18 +1,10 @@
-import { profile, projects, education, languages } from '../../data/portfolio'
+import { profile, projects, education, languages, images } from '../../data/portfolio'
 
 export default function ResumeWindow() {
   return (
-    <div
-      style={{
-        fontFamily: 'var(--font-geneva)',
-        fontSize: 16,
-        lineHeight: 1.45,
-      }}
-    >
-      <div style={{ textAlign: 'center', marginBottom: 8 }}>
-        <div style={{ fontFamily: 'var(--font-chicago)', fontSize: 18 }}>
-          {profile.name}
-        </div>
+    <div className="resume">
+      <div className="resume-head">
+        <div className="resume-name">{profile.name}</div>
         <div>
           {profile.phone} · {profile.email}
         </div>
@@ -25,24 +17,25 @@ export default function ResumeWindow() {
             LinkedIn
           </a>
         </div>
+        {profile.cv && (
+          <a className="post-link" href={profile.cv} download>
+            ↓ Download as PDF
+          </a>
+        )}
       </div>
 
-      <hr style={{ borderTop: '1px solid #000', borderBottom: 0 }} />
+      <hr className="resume-rule" />
 
-      <div className="section-h" style={{ fontFamily: 'var(--font-chicago)' }}>
-        Skills
-      </div>
+      <div className="section-h">Skills</div>
       <div>Java (Spring Boot), C# / .NET, TypeScript, Kotlin, Vue.js, React</div>
       <div>Kubernetes, OpenShift, Terraform, Ansible, Docker, ArgoCD, Azure</div>
       <div>MySQL, PostgreSQL, SQL Server, MongoDB, Redis, Neo4J</div>
 
-      <div className="section-h" style={{ fontFamily: 'var(--font-chicago)' }}>
-        Internship
-      </div>
+      <div className="section-h">Internship</div>
       <div>
-        <strong>Federal Pension Service (SFPD)</strong> · Brussels, BE · Feb 2023 — present
-        <div style={{ fontStyle: 'italic' }}>Core Infrastructure team — DevOps Intern</div>
-        <ul style={{ margin: 0, paddingLeft: 18 }}>
+        <strong>Federal Pension Service (SFPD)</strong> · Brussels, BE · Feb 2026 — May 2026
+        <div className="resume-role">Core Infrastructure team — DevOps Intern</div>
+        <ul className="resume-list">
           <li>Contributed to the internal Backstage-based developer platform.</li>
           <li>Terraform IaC deploying an Azure Red Hat OpenShift cluster.</li>
           <li>ArgoCD + Kustomize setup to automate OpenShift deployments.</li>
@@ -50,28 +43,26 @@ export default function ResumeWindow() {
         </ul>
       </div>
 
-      <div className="section-h" style={{ fontFamily: 'var(--font-chicago)' }}>
-        Projects
-      </div>
+      <div className="section-h">Projects</div>
       {projects.map((p) => (
-        <div key={p.title} style={{ marginBottom: 8 }}>
+        <div key={p.title} className="resume-item">
           <strong>{p.title}</strong> · {p.period}
           <div>{p.summary}</div>
         </div>
       ))}
 
-      <div className="section-h" style={{ fontFamily: 'var(--font-chicago)' }}>
-        Education
-      </div>
+      <div className="section-h">Education</div>
       <div>
         <strong>{education.school}</strong> · {education.city} · {education.period}
-        <div style={{ fontStyle: 'italic' }}>{education.degree}</div>
+        <div className="resume-role">{education.degree}</div>
       </div>
 
-      <div className="section-h" style={{ fontFamily: 'var(--font-chicago)' }}>
-        Languages
-      </div>
+      <div className="section-h">Languages</div>
       <div>{languages.map((l) => `${l.name} (${l.level})`).join(' · ')}</div>
+
+      {images.resume && (
+        <img className="photo-img photo-img--photo" src={images.resume} alt="" />
+      )}
     </div>
   )
 }

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { blog } from '../../data/portfolio'
+import Photo from '../Photo'
+import Prose from '../Prose'
 
 export default function BlogWindow() {
   const [openIdx, setOpenIdx] = useState<number | null>(null)
@@ -8,43 +10,40 @@ export default function BlogWindow() {
     const post = blog[openIdx]
     return (
       <>
-        <button
-          onClick={() => setOpenIdx(null)}
-          style={{
-            border: '1px solid #000',
-            background: '#fff',
-            padding: '2px 8px',
-            fontSize: 10,
-            fontFamily: 'inherit',
-            marginBottom: 10,
-          }}
-        >
+        <button className="back-btn" onClick={() => setOpenIdx(null)}>
           ← Back
         </button>
         <div className="blog-date">{post.date}</div>
         <h2 className="blog-title" style={{ fontSize: 14 }}>
           {post.title}
         </h2>
-        <pre
-          style={{
-            fontFamily: 'var(--font-geneva)',
-            fontSize: 14,
-            whiteSpace: 'pre-wrap',
-            margin: 0,
-            lineHeight: 1.5,
-          }}
-        >
-          {post.body}
-        </pre>
+        <Prose>{post.body}</Prose>
+
+        {post.link && (
+          <a
+            className="post-link"
+            href={post.link.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            ▶ {post.link.label}
+          </a>
+        )}
+
+        {post.photos?.map((ph, i) => (
+          <Photo
+            key={ph.src || `slot-${i}`}
+            {...ph}
+            slot={ph.src ? undefined : `public/img/ — photo ${i + 1}`}
+          />
+        ))}
       </>
     )
   }
 
   return (
     <>
-      <div style={{ fontSize: 11, marginBottom: 10, color: '#444' }}>
-        Notes from the desk · {blog.length} entries.
-      </div>
+      <div className="list-meta">Notes from the desk · {blog.length} entries.</div>
       <div className="blog-list">
         {blog.map((p, i) => (
           <div className="blog-card" key={p.title} onClick={() => setOpenIdx(i)}>

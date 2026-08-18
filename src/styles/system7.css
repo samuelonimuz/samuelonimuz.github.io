@@ -103,6 +103,9 @@ a {
   top: 100%;
   left: 0;
   background: var(--mac-white);
+  /* The dropdown is a child of .menu-item, which turns white while open.
+     Without this the rows inherit white text on a white sheet. */
+  color: var(--mac-black);
   border: 1px solid var(--mac-black);
   box-shadow: 1px 1px 0 var(--mac-black);
   min-width: 180px;
@@ -290,6 +293,281 @@ a {
   height: 80px;
 }
 
+/* Photo in the avatar frame. The default image is already 1-bit dithered, so it
+   needs no filter — only pixelated scaling. If you swap in a colour photograph,
+   uncomment the filter to push it towards the monochrome desktop. */
+.about-avatar .avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+  /* filter: grayscale(1) brightness(1.35) contrast(1.15); */
+}
+
+/* ─────────────────  PHOTOS  ───────────────── */
+.photo {
+  margin: 12px 0 0;
+}
+
+/* Every framed image sits in a box of the same size and is centred inside it,
+   never cropped. Source images vary from 0.75 to 2.21 in aspect ratio; without
+   this the layout jumps by hundreds of pixels from one picture to the next. */
+.photo-frame {
+  /* 16 / 9 everywhere: covers, galleries and standalone photos all share one
+     frame, so nothing shifts as you move between them. */
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--mac-white);
+  border: 1px solid var(--mac-black);
+  box-shadow: 2px 2px 0 var(--mac-black);
+}
+
+.photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+}
+
+/* Photographs get pushed towards the monochrome desktop */
+.photo-img--photo {
+  filter: grayscale(1) contrast(1.15);
+}
+
+/* UI screenshots keep their colour: greyscaling a dark interface turns it
+   into an unreadable black rectangle. The frame alone carries the style. */
+.photo-img--screenshot {
+  filter: none;
+}
+
+.photo-empty {
+  border: 1px dashed var(--mac-black);
+  box-shadow: none;
+  background:
+    repeating-linear-gradient(45deg, #e8e8e8 0 2px, #fff 2px 4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #555;
+}
+
+.photo-empty-mark {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.photo-empty-label {
+  font-family: var(--font-chicago);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.photo-empty-hint {
+  font-family: var(--font-geneva);
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.photo-caption {
+  font-family: var(--font-geneva);
+  font-size: 13px;
+  color: #444;
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+/* ─────────────────  RÉSUMÉ  ───────────────── */
+.resume {
+  font-family: var(--font-geneva);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.resume-head {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.resume-name {
+  font-family: var(--font-chicago);
+  font-size: 18px;
+}
+
+.resume-rule {
+  border-top: 1px solid var(--mac-black);
+  border-bottom: 0;
+}
+
+.resume-role {
+  font-style: italic;
+}
+
+.resume-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.resume-item {
+  margin-bottom: 8px;
+}
+
+.resume .section-h {
+  font-family: var(--font-chicago);
+}
+
+/* Shared post/reflection body — Geneva-style body copy */
+.post-body {
+  font-family: var(--font-geneva);
+  font-size: 14px;
+  white-space: pre-wrap;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.back-btn {
+  border: 1px solid var(--mac-black);
+  background: var(--mac-white);
+  padding: 2px 8px;
+  font-size: 10px;
+  font-family: inherit;
+  margin-bottom: 10px;
+}
+.back-btn:active {
+  background: var(--mac-black);
+  color: var(--mac-white);
+}
+
+.draft-note {
+  border: 1px dashed var(--mac-black);
+  background:
+    repeating-linear-gradient(45deg, #f0f0f0 0 2px, #fff 2px 4px);
+  padding: 8px 10px;
+  font-family: var(--font-geneva);
+  font-size: 14px;
+  color: #444;
+}
+
+.word-count {
+  font-family: var(--font-chicago);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  margin-top: 6px;
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--mac-black);
+}
+.word-count.is-ok {
+  background: var(--mac-black);
+  color: var(--mac-white);
+}
+.word-count.is-off {
+  background: var(--mac-white);
+  color: #555;
+}
+
+.post-link {
+  display: inline-block;
+  margin-top: 12px;
+  border: 1px solid var(--mac-black);
+  box-shadow: 1px 1px 0 var(--mac-black);
+  padding: 3px 8px;
+  font-family: var(--font-chicago);
+  font-size: 10px;
+  background: var(--mac-white);
+  text-decoration: none;
+}
+.post-link:hover {
+  background: var(--mac-black);
+  color: var(--mac-white);
+}
+
+/* The one-line positioning statement, straight under the avatar block */
+.tagline {
+  font-family: var(--font-chicago);
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 14px 0 8px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--mac-black);
+}
+
+.intro {
+  font-family: var(--font-geneva);
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 0 0 10px;
+}
+
+/* Availability badge */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  border: 1px solid var(--mac-black);
+  padding: 1px 6px;
+  font-family: var(--font-chicago);
+  font-size: 9px;
+  letter-spacing: 0.4px;
+  background: var(--mac-white);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--mac-black);
+  display: inline-block;
+  animation: blink 1.6s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Period · CATEGORY line above a project title */
+.proj-meta {
+  font-family: var(--font-chicago);
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+/* Identity block next to the avatar */
+.id-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+.id-title {
+  font-size: 11px;
+  margin-top: 2px;
+}
+.id-place {
+  font-size: 11px;
+  margin-top: 2px;
+  color: #444;
+}
+
+/* Count / summary line above a list */
+.list-meta {
+  font-size: 11px;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.bullets {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11px;
+}
+
 .section-h {
   font-family: var(--font-chicago);
   font-size: 12px;
@@ -311,6 +589,12 @@ a {
 
 .kv dt {
   font-weight: 700;
+}
+
+/* Wider label column, for credits and other longer key/value pairs */
+.kv-wide {
+  grid-template-columns: 150px 1fr;
+  row-gap: 8px;
 }
 
 .kv dd {
@@ -699,6 +983,48 @@ a {
   color: var(--mac-white);
 }
 
+.podcast-pin {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--mac-black);
+  box-shadow: 2px 2px 0 var(--mac-black);
+  padding: 8px;
+  margin-bottom: 12px;
+  background: var(--mac-white);
+}
+
+/* The pinned episode title is long — let it wrap instead of truncating */
+.podcast-pin-title {
+  font-family: var(--font-chicago);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.podcast-pin-cover {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--mac-black);
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.podcast-pin-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1);
+  display: block;
+}
+.podcast-pin-cover .disc {
+  width: 48px;
+  height: 48px;
+  animation: spin 3s linear infinite;
+}
+
 .player-list {
   list-style: none;
   margin: 0;
@@ -822,4 +1148,130 @@ a {
   .desktop-icon {
     width: 64px;
   }
+}
+
+/* ─────────────────  PROJECT COVER + GALLERY  ───────────────── */
+.proj-cover {
+  border: 1px solid var(--mac-black);
+  box-shadow: 2px 2px 0 var(--mac-black);
+  margin-bottom: 12px;
+  background: var(--mac-white);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.proj-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  filter: grayscale(1) contrast(1.1);
+  image-rendering: auto;
+}
+
+
+.gallery {
+  margin-top: 12px;
+}
+
+.gallery-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--mac-white);
+  border: 1px solid var(--mac-black);
+  box-shadow: 2px 2px 0 var(--mac-black);
+  overflow: hidden;
+}
+
+/* scroll-snap is the swipe: touch, trackpad and the arrows all land on a frame */
+.gallery-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  min-width: 0;
+  height: 100%;
+  padding: 6px;
+}
+.gallery-slide .photo-img {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 30px;
+  border: 1px solid var(--mac-black);
+  background: var(--mac-white);
+  font-family: var(--font-chicago);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 1px 1px 0 var(--mac-black);
+}
+.gallery-arrow--prev { left: 6px; }
+.gallery-arrow--next { right: 6px; }
+.gallery-arrow:hover:not(:disabled) {
+  background: var(--mac-black);
+  color: var(--mac-white);
+}
+.gallery-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gallery-foot {
+  margin-top: 6px;
+}
+
+.gallery-dots {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.gallery-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--mac-black);
+  background: var(--mac-white);
+  cursor: pointer;
+}
+.gallery-dot.is-on {
+  background: var(--mac-black);
+}
+
+.gallery-caption {
+  font-family: var(--font-geneva);
+  font-size: 13px;
+  color: #444;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gallery-count {
+  font-family: var(--font-chicago);
+  font-size: 9px;
+  color: #666;
 }

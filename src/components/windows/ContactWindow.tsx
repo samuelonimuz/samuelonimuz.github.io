@@ -4,8 +4,8 @@ import { GithubIcon, LinkedinIcon, MailboxIcon, GlobeIcon } from '../Icons'
 export default function ContactWindow() {
   return (
     <>
-      <div style={{ fontSize: 12, marginBottom: 10 }}>
-        Open to junior software engineering / DevOps roles starting May 2026.
+      <div className="status-pill" style={{ marginBottom: 12 }}>
+        <span className="status-dot" /> {profile.status}
       </div>
       <div className="section-h">Direct</div>
       <dl className="kv">
@@ -30,9 +30,11 @@ export default function ContactWindow() {
         <a href={`mailto:${profile.email}`}>
           <MailboxIcon size={20} /> Send a letter
         </a>
-        <a href="#" onClick={(e) => e.preventDefault()}>
-          <GlobeIcon size={20} /> samuel.dev — coming soon
-        </a>
+        {profile.cv && (
+          <a href={profile.cv} download>
+            <GlobeIcon size={20} /> Download my CV (PDF)
+          </a>
+        )}
       </div>
     </>
   )

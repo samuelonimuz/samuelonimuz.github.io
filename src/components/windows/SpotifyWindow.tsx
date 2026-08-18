@@ -76,9 +76,10 @@ export default function SpotifyWindow() {
   const [selected, setSelected] = useState(0)
 
   useEffect(() => {
-    spotify.items.forEach(async (it) => {
-      const m = await fetchOembed(it.url)
-      if (m) setEnriched((cur) => ({ ...cur, [it.url]: m }))
+    const urls = [spotify.podcast.url, ...spotify.items.map((it) => it.url)]
+    urls.filter(Boolean).forEach(async (url) => {
+      const m = await fetchOembed(url)
+      if (m) setEnriched((cur) => ({ ...cur, [url]: m }))
     })
   }, [])
 
@@ -94,14 +95,53 @@ export default function SpotifyWindow() {
 
   const now = tracks[selected] ?? tracks[0]
 
+  const podcastCover =
+    spotify.podcast.cover || enriched[spotify.podcast.url]?.cover
+  const podcastTitle =
+    spotify.podcast.title || enriched[spotify.podcast.url]?.title
+
   return (
     <div className="player">
+      {spotify.podcast.url && (
+        <>
+          <div className="section-h" style={{ marginTop: 0 }}>
+            Podcast episode
+          </div>
+          <div className="podcast-pin">
+            <div className="podcast-pin-cover">
+              {podcastCover ? <img src={podcastCover} alt="" /> : <Disc />}
+            </div>
+            <div className="player-meta">
+              <div className="podcast-pin-title">
+                {podcastTitle || 'Podcast episode'}
+              </div>
+              <div className="player-artist">
+                {[spotify.podcast.guest && `with ${spotify.podcast.guest}`, spotify.podcast.duration]
+                  .filter(Boolean)
+                  .join(' · ') || 'EPISODE'}
+              </div>
+              <a
+                className="player-open"
+                href={spotify.podcast.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                ▶ Listen on Spotify
+              </a>
+            </div>
+          </div>
+        </>
+      )}
+
       <div className="player-deck">
         <Cassette />
       </div>
 
       <div className="player-display">
         <div className="player-tag">♫  NOW PLAYING</div>
+        {!now && (
+          <div className="draft-note">Nothing pinned on this side yet.</div>
+        )}
         {now && (
           <div className="player-now">
             <div className="player-cover">
@@ -125,49 +165,55 @@ export default function SpotifyWindow() {
         )}
       </div>
 
-      <div className="section-h" style={{ marginTop: 14 }}>
-        Tracks · {tracks.length}
-      </div>
-      <ul className="player-list">
-        {tracks.map((t, i) => (
-          <li
-            key={t.url}
-            className={`player-row ${selected === i ? 'is-sel' : ''}`}
-            onClick={() => setSelected(i)}
-            onDoubleClick={() => window.open(t.url, '_blank')}
-          >
-            <div className="player-row-cover">
-              {t.cover ? <img src={t.cover} alt="" /> : <Disc />}
-            </div>
-            <div className="player-row-text">
-              <div className="player-row-title">
-                {t.title ?? '— loading from Spotify —'}
-              </div>
-              <div className="player-row-artist">
-                {t.artist ?? ''} {t.type ? `· ${t.type}` : ''}
-              </div>
-            </div>
-            <a
-              className="player-row-go"
-              href={t.url}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-            >
-              ↗
-            </a>
-          </li>
-        ))}
-      </ul>
+      {tracks.length > 0 && (
+        <>
+          <div className="section-h" style={{ marginTop: 14 }}>
+            Tracks · {tracks.length}
+          </div>
+          <ul className="player-list">
+            {tracks.map((t, i) => (
+              <li
+                key={t.url}
+                className={`player-row ${selected === i ? 'is-sel' : ''}`}
+                onClick={() => setSelected(i)}
+                onDoubleClick={() => window.open(t.url, '_blank')}
+              >
+                <div className="player-row-cover">
+                  {t.cover ? <img src={t.cover} alt="" /> : <Disc />}
+                </div>
+                <div className="player-row-text">
+                  <div className="player-row-title">
+                    {t.title ?? '— loading from Spotify —'}
+                  </div>
+                  <div className="player-row-artist">
+                    {t.artist ?? ''} {t.type ? `· ${t.type}` : ''}
+                  </div>
+                </div>
+                <a
+                  className="player-row-go"
+                  href={t.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
-      <a
-        className="player-profile"
-        href={spotify.profileUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Visit @{spotify.username} on Spotify →
-      </a>
+      {spotify.profileUrl && (
+        <a
+          className="player-profile"
+          href={spotify.profileUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Visit {spotify.username ? `@${spotify.username}` : 'my profile'} on Spotify →
+        </a>
+      )}
 
       <div className="player-note">
         Audio is intentionally muted. This is a metadata-only view — open in

@@ -1,0 +1,943 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   "Plain website" theme — an ordinary multi-page site.
+   One typeface throughout, one measure, generous spacing. The only thing that
+   is not ordinary is the button on the home page.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root[data-theme='wordpress'] {
+  --pl-ink: #1c2024;
+  --pl-body: #3a4149;
+  --pl-muted: #6b7480;
+  --pl-link: #1a63a8;
+  --pl-rule: #e3e6ea;
+  --pl-bg: #f6f7f8;
+  --pl-card: #fff;
+  --pl-font: 'Source Sans 3', -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* one reading measure, used everywhere */
+  --pl-measure: 72ch;
+  --pl-page: 1080px;
+}
+
+:root[data-theme='wordpress'],
+:root[data-theme='wordpress'] body,
+:root[data-theme='wordpress'] #root {
+  background: var(--pl-bg);
+  color: var(--pl-body);
+  font-family: var(--pl-font);
+  font-size: 17px;
+  line-height: 1.7;
+  image-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow: auto;
+  height: auto;
+  min-height: 100%;
+  cursor: auto;
+}
+
+/* Everything in this theme inherits the one typeface. */
+:root[data-theme='wordpress'] * {
+  font-family: var(--pl-font);
+}
+
+.plain {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: filter 0.6s ease, opacity 0.6s ease;
+}
+.plain.is-leaving {
+  filter: contrast(1.4) brightness(1.3) saturate(0);
+  opacity: 0.15;
+}
+
+/* ─── Header / navbar ─── */
+.plain-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* Solid, not translucent: a blurred sticky layer over a long page costs
+     real compositing time on every scroll for no visual gain here. */
+  background: #fff;
+  border-bottom: 1px solid var(--pl-rule);
+}
+
+.plain-bar {
+  max-width: var(--pl-page);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.plain-brand {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.plain-brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pl-ink);
+  letter-spacing: -0.2px;
+}
+.plain-brand-role {
+  font-size: 13px;
+  color: var(--pl-muted);
+}
+
+.plain-nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.plain-nav a {
+  padding: 7px 13px;
+  border-radius: 7px;
+  color: var(--pl-body);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+.plain-nav a:hover {
+  background: #eef1f4;
+  color: var(--pl-ink);
+}
+.plain-nav a.is-current {
+  background: var(--pl-ink);
+  color: #fff;
+}
+
+/* ─── Main ─── */
+.plain-main {
+  flex: 1;
+  max-width: var(--pl-page);
+  width: 100%;
+  margin: 0 auto;
+  padding: 46px 24px 72px;
+}
+
+.plain-page-head {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--pl-rule);
+}
+.plain-page-head h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  color: var(--pl-ink);
+  line-height: 1.15;
+}
+.plain-lead {
+  margin: 10px 0 0;
+  max-width: var(--pl-measure);
+  font-size: 18px;
+  color: var(--pl-muted);
+}
+
+.plain-block {
+  background: var(--pl-card);
+  border: 1px solid var(--pl-rule);
+  border-radius: 10px;
+  padding: 32px 36px;
+  margin-bottom: 26px;
+  max-width: 100%;
+}
+.plain-block-title {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pl-ink);
+  letter-spacing: -0.3px;
+}
+
+/* ─── Home ─── */
+.plain-hero {
+  padding: 30px 0 44px;
+  border-bottom: 1px solid var(--pl-rule);
+}
+.plain-kicker {
+  margin: 0 0 14px;
+  color: var(--pl-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+}
+.plain-hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(34px, 6vw, 60px);
+  font-weight: 700;
+  letter-spacing: -1.4px;
+  line-height: 1.05;
+  color: var(--pl-ink);
+  max-width: 18ch;
+}
+.plain-hero-text {
+  margin: 0 0 30px;
+  max-width: var(--pl-measure);
+  font-size: 19px;
+}
+
+.plain-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.plain-cta {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: var(--pl-ink);
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid var(--pl-ink);
+}
+.plain-cta:hover {
+  background: #000;
+}
+.plain-cta--ghost {
+  background: #fff;
+  color: var(--pl-ink);
+  border-color: #cdd3d9;
+}
+.plain-cta--ghost:hover {
+  background: #f1f4f7;
+}
+.plain-cta--small {
+  padding: 9px 18px;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.plain-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.plain-stack span {
+  border: 1px solid var(--pl-rule);
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 13px;
+  font-size: 14px;
+  color: var(--pl-body);
+}
+
+/* ─── The button ─── */
+.plain-magic {
+  text-align: center;
+  padding: 54px 0;
+  border-bottom: 1px solid var(--pl-rule);
+}
+
+.magic-btn {
+  /* The one thing on this page that is not from 2026: a System 7 button,
+     1-bit, hard-edged, dropped into an otherwise modern layout. */
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 40px;
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: 6px 6px 0 #000;
+  font-family: 'Silkscreen', 'Chicago', monospace;
+  font-size: 17px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-font-smoothing: none;
+  image-rendering: pixelated;
+  animation: magic-nudge 2.8s steps(2, jump-none) infinite;
+}
+
+/* Dither pattern marching across the face — the 1-bit answer to a shimmer */
+.magic-btn-dither {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    #000 0 1px,
+    transparent 1px 4px
+  );
+  opacity: 0.22;
+  animation: magic-crawl 1.4s linear infinite;
+}
+
+.magic-btn-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.magic-rewind {
+  width: 20px;
+  height: 18px;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+  animation: magic-blink 1.2s steps(1) infinite;
+}
+
+/* Hover inverts, the way a selected System 7 control did */
+.magic-btn:hover {
+  background: #000;
+  color: #fff;
+  animation-play-state: paused;
+}
+.magic-btn:hover .magic-btn-dither {
+  background: repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 4px);
+}
+
+/* Pressing collapses the shadow — the button physically moves into the page */
+.magic-btn:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 #000;
+}
+
+@keyframes magic-crawl {
+  to { background-position: 5.66px 0; }
+}
+@keyframes magic-nudge {
+  0%, 92%, 100% { box-shadow: 6px 6px 0 #000; transform: translate(0, 0); }
+  96% { box-shadow: 3px 3px 0 #000; transform: translate(3px, 3px); }
+}
+@keyframes magic-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+
+.magic-hint {
+  margin: 18px 0 0;
+  color: var(--pl-muted);
+  font-size: 15px;
+}
+
+.magic-flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 99999;
+  pointer-events: none;
+  animation: magic-flash 0.9s ease-in forwards;
+}
+@keyframes magic-flash {
+  0% { opacity: 0; }
+  70%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-btn,
+  .magic-btn-dither,
+  .magic-rewind {
+    animation: none;
+  }
+  .plain.is-leaving {
+    transition: none;
+  }
+}
+
+/* ─── Home cards + recent ─── */
+.plain-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  padding: 44px 0;
+}
+.plain-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--pl-card);
+  border: 1px solid var(--pl-rule);
+  border-radius: 10px;
+  padding: 22px 24px;
+  text-decoration: none;
+  color: inherit;
+}
+.plain-card:hover {
+  border-color: #c3cbd4;
+  box-shadow: 0 4px 16px rgba(20, 30, 45, 0.07);
+}
+.plain-card-n {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--pl-ink);
+  line-height: 1;
+}
+.plain-card-l {
+  font-weight: 600;
+  color: var(--pl-ink);
+}
+.plain-card-d {
+  font-size: 15px;
+  color: var(--pl-muted);
+  line-height: 1.5;
+}
+
+.plain-recent h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pl-ink);
+  margin: 0 0 14px;
+}
+.plain-recent ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--pl-rule);
+  max-width: var(--pl-measure);
+}
+.plain-recent li {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--pl-rule);
+}
+.plain-recent a {
+  color: var(--pl-link);
+  text-decoration: none;
+}
+.plain-recent a:hover {
+  text-decoration: underline;
+}
+.plain-recent-date {
+  color: var(--pl-muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ─── Footer ─── */
+.plain-footer {
+  border-top: 1px solid var(--pl-rule);
+  background: #fff;
+}
+.plain-footer-inner {
+  max-width: var(--pl-page);
+  margin: 0 auto;
+  padding: 34px 24px 10px;
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+.plain-footer-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--pl-muted);
+  margin-bottom: 10px;
+}
+.plain-footer-themes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.plain-footer-themes a {
+  color: var(--pl-link);
+  text-decoration: none;
+}
+.plain-footer-themes a:hover {
+  text-decoration: underline;
+}
+.plain-linkbtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--pl-link);
+  font: inherit;
+  cursor: pointer;
+}
+.plain-linkbtn:hover {
+  text-decoration: underline;
+}
+.plain-colophon {
+  max-width: var(--pl-page);
+  margin: 0 auto;
+  padding: 18px 24px 34px;
+  color: var(--pl-muted);
+  font-size: 14px;
+}
+
+/* ═══ Shared content components, as ordinary web typography ═══════════════ */
+
+:root[data-theme='wordpress'] .section-h {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--pl-muted);
+  border-bottom: 1px solid var(--pl-rule);
+  margin: 34px 0 16px;
+  padding-bottom: 8px;
+}
+:root[data-theme='wordpress'] .section-h:first-child {
+  margin-top: 0;
+}
+
+:root[data-theme='wordpress'] .tagline {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  color: var(--pl-ink);
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 18px 0 12px;
+  max-width: var(--pl-measure);
+}
+
+:root[data-theme='wordpress'] .intro,
+:root[data-theme='wordpress'] .post-body,
+:root[data-theme='wordpress'] .proj-summary,
+:root[data-theme='wordpress'] .blog-snippet,
+:root[data-theme='wordpress'] .resume,
+:root[data-theme='wordpress'] .kv {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--pl-body);
+  max-width: var(--pl-measure);
+}
+
+:root[data-theme='wordpress'] .post-body {
+  white-space: pre-wrap;
+}
+
+:root[data-theme='wordpress'] .proj-bullets,
+:root[data-theme='wordpress'] .resume-list {
+  font-size: 16.5px;
+  line-height: 1.65;
+  max-width: var(--pl-measure);
+}
+:root[data-theme='wordpress'] .proj-bullets li::marker {
+  content: '– ';
+}
+
+:root[data-theme='wordpress'] .kv {
+  grid-template-columns: 130px 1fr;
+  row-gap: 8px;
+}
+:root[data-theme='wordpress'] .kv-wide {
+  grid-template-columns: 190px 1fr;
+}
+
+:root[data-theme='wordpress'] .id-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pl-ink);
+  letter-spacing: -0.3px;
+}
+:root[data-theme='wordpress'] .id-title {
+  font-size: 16px;
+  margin-top: 3px;
+}
+:root[data-theme='wordpress'] .id-place {
+  font-size: 15px;
+  color: var(--pl-muted);
+  margin-top: 2px;
+}
+:root[data-theme='wordpress'] .list-meta {
+  font-size: 15px;
+  color: var(--pl-muted);
+  margin-bottom: 18px;
+}
+:root[data-theme='wordpress'] .bullets {
+  font-size: 17px;
+  padding-left: 20px;
+  max-width: var(--pl-measure);
+}
+:root[data-theme='wordpress'] .bullets li {
+  margin-bottom: 4px;
+}
+
+:root[data-theme='wordpress'] .tag {
+  background: #f1f4f7;
+  color: var(--pl-body);
+  border: 1px solid var(--pl-rule);
+  border-radius: 999px;
+  font-size: 13.5px;
+  padding: 3px 12px;
+}
+
+:root[data-theme='wordpress'] .status-pill {
+  border: 1px solid #b7dfc0;
+  background: #edf9f0;
+  border-radius: 999px;
+  color: #1a7f37;
+  font-size: 14px;
+  padding: 4px 13px;
+  letter-spacing: 0;
+}
+:root[data-theme='wordpress'] .status-dot {
+  background: #1a7f37;
+  border-radius: 50%;
+  animation: none;
+}
+
+:root[data-theme='wordpress'] .proj-list,
+:root[data-theme='wordpress'] .blog-list {
+  gap: 22px;
+}
+:root[data-theme='wordpress'] .proj-card {
+  border: 1px solid var(--pl-rule);
+  border-radius: 10px;
+  padding: 24px 26px;
+  background: #fcfdfe;
+}
+:root[data-theme='wordpress'] .proj-title,
+:root[data-theme='wordpress'] .blog-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--pl-ink);
+  letter-spacing: -0.2px;
+  margin: 2px 0 8px;
+}
+:root[data-theme='wordpress'] .proj-meta,
+:root[data-theme='wordpress'] .proj-date,
+:root[data-theme='wordpress'] .blog-date {
+  font-size: 14px;
+  color: var(--pl-muted);
+  letter-spacing: 0;
+}
+:root[data-theme='wordpress'] .blog-card {
+  border-bottom: 1px solid var(--pl-rule);
+  padding: 4px 0 20px;
+}
+:root[data-theme='wordpress'] .blog-card:hover {
+  background: transparent;
+}
+:root[data-theme='wordpress'] .blog-card:hover .blog-title {
+  color: var(--pl-link);
+}
+
+:root[data-theme='wordpress'] .back-btn,
+:root[data-theme='wordpress'] .post-link,
+:root[data-theme='wordpress'] .player-open,
+:root[data-theme='wordpress'] .player-profile,
+:root[data-theme='wordpress'] .contact-list a {
+  font-size: 15px;
+  border: 1px solid #cdd3d9;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+  color: var(--pl-ink);
+  padding: 8px 15px;
+  text-decoration: none;
+  font-weight: 500;
+}
+:root[data-theme='wordpress'] .back-btn:hover,
+:root[data-theme='wordpress'] .post-link:hover,
+:root[data-theme='wordpress'] .player-open:hover,
+:root[data-theme='wordpress'] .contact-list a:hover {
+  background: #f1f4f7;
+  color: var(--pl-ink);
+}
+
+:root[data-theme='wordpress'] .contact-list {
+  gap: 10px;
+  font-size: 16px;
+}
+
+:root[data-theme='wordpress'] .photo {
+  margin: 22px 0 0;
+}
+:root[data-theme='wordpress'] .photo-frame {
+  border: 1px solid var(--pl-rule);
+  border-radius: 8px;
+  box-shadow: none;
+  background: #f1f4f7;
+}
+:root[data-theme='wordpress'] .photo-img--photo {
+  filter: none;
+}
+:root[data-theme='wordpress'] .photo-empty {
+  border: 1px dashed #ccd3da;
+  background: #fafbfc;
+  border-radius: 8px;
+  box-shadow: none;
+}
+:root[data-theme='wordpress'] .photo-empty-label,
+:root[data-theme='wordpress'] .photo-empty-hint,
+:root[data-theme='wordpress'] .photo-caption,
+:root[data-theme='wordpress'] .player-note,
+:root[data-theme='wordpress'] .draft-note {
+  font-size: 14.5px;
+  color: var(--pl-muted);
+  letter-spacing: 0;
+}
+:root[data-theme='wordpress'] .draft-note {
+  background: #fff8e6;
+  border: 1px solid #f0d9a0;
+  border-radius: 8px;
+  padding: 12px 15px;
+}
+
+:root[data-theme='wordpress'] .word-count {
+  font-size: 13px;
+  border-radius: 999px;
+  border: 1px solid var(--pl-rule);
+  background: #f1f4f7;
+  color: var(--pl-muted);
+  padding: 2px 11px;
+  letter-spacing: 0;
+}
+:root[data-theme='wordpress'] .word-count.is-ok {
+  background: #edf9f0;
+  border-color: #b7dfc0;
+  color: #1a7f37;
+}
+
+:root[data-theme='wordpress'] .skill-bar-row {
+  grid-template-columns: 150px 1fr 44px;
+  font-size: 15.5px;
+  margin-bottom: 7px;
+}
+:root[data-theme='wordpress'] .skill-bar {
+  border: 1px solid var(--pl-rule);
+  border-radius: 999px;
+  background: #eef1f4;
+  height: 10px;
+}
+:root[data-theme='wordpress'] .skill-bar-fill {
+  background: var(--pl-ink);
+  border-radius: 999px;
+}
+:root[data-theme='wordpress'] .skill-bar-val {
+  font-size: 14px;
+  color: var(--pl-muted);
+}
+
+:root[data-theme='wordpress'] .player-display,
+:root[data-theme='wordpress'] .podcast-pin {
+  border: 1px solid var(--pl-rule);
+  border-radius: 10px;
+  background: #fcfdfe;
+  box-shadow: none;
+  padding: 16px;
+}
+:root[data-theme='wordpress'] .player-tag {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--pl-muted);
+  border-bottom: 1px solid var(--pl-rule);
+}
+:root[data-theme='wordpress'] .player-title,
+:root[data-theme='wordpress'] .podcast-pin-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--pl-ink);
+  line-height: 1.4;
+}
+:root[data-theme='wordpress'] .player-artist,
+:root[data-theme='wordpress'] .player-row-artist {
+  font-size: 15px;
+  color: var(--pl-muted);
+}
+:root[data-theme='wordpress'] .player-cover,
+:root[data-theme='wordpress'] .podcast-pin-cover,
+:root[data-theme='wordpress'] .player-row-cover {
+  border: 1px solid var(--pl-rule);
+  border-radius: 6px;
+  background: #eef1f4;
+}
+:root[data-theme='wordpress'] .player-cover img,
+:root[data-theme='wordpress'] .player-row-cover img,
+:root[data-theme='wordpress'] .podcast-pin-cover img {
+  filter: none;
+}
+:root[data-theme='wordpress'] .cassette {
+  display: none;
+}
+:root[data-theme='wordpress'] .player-list {
+  border: 1px solid var(--pl-rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+:root[data-theme='wordpress'] .player-row {
+  border-bottom: 1px solid var(--pl-rule);
+  padding: 10px 12px;
+}
+:root[data-theme='wordpress'] .player-row.is-sel {
+  background: #f1f4f7;
+  color: inherit;
+}
+
+/* Résumé */
+:root[data-theme='wordpress'] .resume-head {
+  text-align: left;
+}
+:root[data-theme='wordpress'] .resume-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--pl-ink);
+  letter-spacing: -0.4px;
+}
+:root[data-theme='wordpress'] .resume-rule {
+  border-top: 1px solid var(--pl-rule);
+  margin: 20px 0;
+}
+:root[data-theme='wordpress'] .resume .section-h {
+  font-size: 15px;
+}
+:root[data-theme='wordpress'] .resume a {
+  color: var(--pl-link);
+}
+/* The CV page already has a download button above the résumé */
+:root[data-theme='wordpress'] .resume .post-link {
+  display: none;
+}
+
+/* About block */
+:root[data-theme='wordpress'] .about-grid {
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 22px;
+}
+:root[data-theme='wordpress'] .about-avatar {
+  width: 110px;
+  height: 110px;
+  border: 1px solid var(--pl-rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+:root[data-theme='wordpress'] .about-avatar .avatar-img {
+  image-rendering: auto;
+}
+
+@media (max-width: 760px) {
+  .plain-bar {
+    padding: 12px 16px;
+  }
+  .plain-main {
+    padding: 32px 16px 56px;
+  }
+  .plain-block {
+    padding: 22px 18px;
+  }
+  :root[data-theme='wordpress'] .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Theme switcher in the navbar ─── */
+.plain-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--pl-muted);
+  white-space: nowrap;
+}
+.plain-theme select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--pl-ink);
+  background: #fff;
+  border: 1px solid #cdd3d9;
+  border-radius: 7px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.plain-theme select:hover {
+  border-color: #aab3bd;
+}
+
+/* ─── Project cover + gallery ─── */
+:root[data-theme='wordpress'] .proj-cover {
+  border: 1px solid var(--pl-rule);
+  border-radius: 10px;
+  box-shadow: none;
+  margin: -4px 0 18px;
+  background: #f1f4f7;
+}
+:root[data-theme='wordpress'] .proj-cover img {
+  filter: none;
+}
+
+:root[data-theme='wordpress'] .gallery {
+  margin-top: 22px;
+}
+:root[data-theme='wordpress'] .gallery-frame {
+  border: 1px solid var(--pl-rule);
+  border-radius: 10px;
+  box-shadow: none;
+  background: #f1f4f7;
+}
+:root[data-theme='wordpress'] .gallery-slide .photo-img {
+  border-radius: 4px;
+}
+:root[data-theme='wordpress'] .gallery-arrow {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--pl-rule);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px rgba(20, 30, 45, 0.18);
+  font-size: 22px;
+  color: var(--pl-ink);
+}
+:root[data-theme='wordpress'] .gallery-arrow--prev { left: 12px; }
+:root[data-theme='wordpress'] .gallery-arrow--next { right: 12px; }
+:root[data-theme='wordpress'] .gallery-arrow:hover:not(:disabled) {
+  background: #fff;
+  color: var(--pl-ink);
+}
+:root[data-theme='wordpress'] .gallery-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-theme='wordpress'] .gallery-foot {
+  margin-top: 12px;
+}
+:root[data-theme='wordpress'] .gallery-dots {
+  gap: 7px;
+  margin-bottom: 8px;
+}
+:root[data-theme='wordpress'] .gallery-dot {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #c8cfd6;
+}
+:root[data-theme='wordpress'] .gallery-dot.is-on {
+  background: var(--pl-ink);
+  transform: scale(1.25);
+}
+:root[data-theme='wordpress'] .gallery-caption {
+  font-size: 14.5px;
+  color: var(--pl-muted);
+}
+:root[data-theme='wordpress'] .gallery-count {
+  font-size: 13px;
+  color: #98a1ab;
+}
+
+/* `:root[data-theme='wordpress'] *` sets the body typeface on everything and
+   outranks .magic-btn, so the pixel font has to be re-asserted at the same
+   specificity — this button is deliberately the one thing not in Source Sans. */
+:root[data-theme='wordpress'] .magic-btn,
+:root[data-theme='wordpress'] .magic-btn * {
+  font-family: 'Silkscreen', 'Chicago', monospace;
+}

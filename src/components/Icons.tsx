@@ -230,6 +230,48 @@ export function CalcIcon({ size = 36 }: P) {
   )
 }
 
+export function PaletteIcon({ size = 36 }: P) {
+  return (
+    <svg viewBox="0 0 32 32" style={base(size)} aria-hidden>
+      {/* palette body */}
+      <path
+        d="M16 4 C7 4 3 10 3 16 C3 22 8 27 14 27 C17 27 17 25 16 24 C15 22 16 20 19 20 L23 20 C27 20 29 18 29 15 C29 8 24 4 16 4 Z"
+        fill="#fff"
+        stroke="#000"
+      />
+      {/* paint wells — solid, ringed, dithered, empty */}
+      <circle cx="10" cy="11" r="2.5" fill="#000" />
+      <circle cx="17" cy="9" r="2.5" fill="#fff" stroke="#000" />
+      <circle cx="23" cy="12" r="2.5" fill="#000" />
+      <circle cx="9" cy="19" r="2.5" fill="#fff" stroke="#000" />
+      {/* thumb hole */}
+      <circle cx="20" cy="24" r="2" fill="#fff" stroke="#000" />
+    </svg>
+  )
+}
+
+export function CalendarIcon({ size = 36 }: P) {
+  return (
+    <svg viewBox="0 0 32 32" style={base(size)} aria-hidden>
+      {/* rings */}
+      <rect x="10" y="2" width="2" height="4" fill="#000" />
+      <rect x="20" y="2" width="2" height="4" fill="#000" />
+      {/* body + header band */}
+      <rect x="4" y="5" width="24" height="24" fill="#fff" stroke="#000" />
+      <rect x="4" y="5" width="24" height="5" fill="#000" />
+      {/* day grid */}
+      <rect x="7" y="13" width="4" height="3" fill="#000" />
+      <rect x="14" y="13" width="4" height="3" fill="#000" />
+      <rect x="21" y="13" width="4" height="3" fill="#000" />
+      <rect x="7" y="19" width="4" height="3" fill="#000" />
+      <rect x="14" y="19" width="4" height="3" fill="#000" />
+      <rect x="21" y="19" width="4" height="3" fill="#000" />
+      <rect x="7" y="25" width="4" height="2" fill="#000" />
+      <rect x="14" y="25" width="4" height="2" fill="#000" />
+    </svg>
+  )
+}
+
 export function TerminalIcon({ size = 36 }: P) {
   return (
     <svg viewBox="0 0 32 32" style={base(size)} aria-hidden>

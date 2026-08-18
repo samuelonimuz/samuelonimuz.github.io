@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AppleLogo } from './Icons'
+import { THEMES, useTheme } from '../theme/theme'
 
 type MenuBarProps = {
   onOpen: (id: string) => void
@@ -17,6 +18,8 @@ const menus = [
       { id: 'open-projects', label: 'Projects' },
       { id: 'open-skills', label: 'Skills' },
       { id: 'open-blog', label: 'Blog' },
+      { id: 'open-events', label: 'Events' },
+      { id: 'open-design', label: 'Design Notes' },
       { id: 'open-contact', label: 'Contact' },
       { id: 'open-calculator', label: 'Calculator' },
       { id: 'open-spotify', label: 'Samuel.fm' },
@@ -56,6 +59,15 @@ const menus = [
     ],
   },
   {
+    id: 'themes',
+    label: 'Themes',
+    items: [
+      { id: 'theme-system7', label: 'Macintosh System 7' },
+      { id: 'theme-xp', label: 'Windows XP' },
+      { id: 'theme-wordpress', label: 'Plain website' },
+    ],
+  },
+  {
     id: 'special',
     label: 'Special',
     items: [
@@ -71,6 +83,7 @@ type MenuItem =
   | { id: string; label: string; shortcut?: string; disabled?: boolean }
 
 export default function MenuBar({ onOpen, onAbout }: MenuBarProps) {
+  const { theme, setTheme } = useTheme()
   const [openId, setOpenId] = useState<string | null>(null)
   const [time, setTime] = useState(() => new Date())
   const ref = useRef<HTMLDivElement>(null)
@@ -90,11 +103,18 @@ export default function MenuBar({ onOpen, onAbout }: MenuBarProps) {
 
   function handleAction(id: string) {
     setOpenId(null)
+    if (id.startsWith('theme-')) {
+      const next = THEMES.find((t) => `theme-${t.id}` === id)
+      if (next) setTheme(next.id)
+      return
+    }
     if (id === 'about-mac') return onAbout()
     if (id === 'open-about') return onOpen('about')
     if (id === 'open-projects') return onOpen('projects')
     if (id === 'open-skills') return onOpen('skills')
     if (id === 'open-blog') return onOpen('blog')
+    if (id === 'open-events') return onOpen('events')
+    if (id === 'open-design') return onOpen('design')
     if (id === 'open-contact') return onOpen('contact')
     if (id === 'open-resume') return onOpen('resume')
     if (id === 'open-calculator') return onOpen('calculator')
@@ -103,7 +123,7 @@ export default function MenuBar({ onOpen, onAbout }: MenuBarProps) {
       return window.open('https://github.com/samuelonimuz', '_blank')
     if (id === 'open-linkedin')
       return window.open(
-        'https://www.linkedin.com/in/samuel-ojeda-093b53335/',
+        'https://www.linkedin.com/in/samuel-ojeda-garcia-093b53335/',
         '_blank'
       )
   }
@@ -133,7 +153,10 @@ export default function MenuBar({ onOpen, onAbout }: MenuBarProps) {
                     className={`menu-row row-with-key ${it.disabled ? 'disabled' : ''}`}
                     onClick={() => !it.disabled && handleAction(it.id)}
                   >
-                    <span>{it.label}</span>
+                    <span>
+                      {it.id === `theme-${theme}` ? '✓ ' : ''}
+                      {it.label}
+                    </span>
                     {it.shortcut && <span className="kbd">{it.shortcut}</span>}
                   </div>
                 )

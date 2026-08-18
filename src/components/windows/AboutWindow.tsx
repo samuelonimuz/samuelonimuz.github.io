@@ -1,29 +1,50 @@
 import { profile, education, languages } from '../../data/portfolio'
-import { PortraitIcon } from '../Icons'
+import Avatar from '../Avatar'
+import Prose from '../Prose'
 
 export default function AboutWindow() {
   return (
     <>
       <div className="about-grid">
         <div className="about-avatar">
-          <PortraitIcon size={80} />
+          <Avatar size={80} />
         </div>
         <div>
-          <div style={{ fontSize: 14, fontWeight: 700 }}>{profile.name}</div>
-          <div style={{ fontSize: 11, marginTop: 2 }}>{profile.title}</div>
-          <div style={{ fontSize: 11, marginTop: 2, color: '#444' }}>
-            {profile.location}
-          </div>
+          <div className="id-name">{profile.name}</div>
+          <div className="id-title">{profile.title}</div>
+          <div className="id-place">{profile.location}</div>
+          {profile.status && (
+            <div className="status-pill">
+              <span className="status-dot" /> {profile.status}
+            </div>
+          )}
         </div>
       </div>
 
+      <p className="tagline">{profile.tagline}</p>
+
+      <p className="intro">{profile.intro.replace(/\n/g, ' ')}</p>
+
+      {profile.cv && (
+        <a className="post-link" href={profile.cv} download>
+          ↓ Download CV (PDF)
+        </a>
+      )}
+
+      <div className="section-h">Stack</div>
+      <div className="tag-row">
+        {profile.stack.map((s) => (
+          <span className="tag" key={s}>
+            {s}
+          </span>
+        ))}
+      </div>
+
       <div className="section-h">Bio</div>
-      <p style={{ margin: 0, fontSize: 11, whiteSpace: 'pre-line' }}>
-        {profile.bio}
-      </p>
+      <Prose>{profile.bio}</Prose>
 
       <div className="section-h">Highlights</div>
-      <ul style={{ margin: 0, paddingLeft: 16, fontSize: 11 }}>
+      <ul className="bullets">
         {profile.highlights.map((h) => (
           <li key={h}>{h}</li>
         ))}
